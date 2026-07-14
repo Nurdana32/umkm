@@ -29,6 +29,20 @@ export const api = {
       body: JSON.stringify({ email }),
     }));
   },
+  async register(data: {
+    name: string;
+    email: string;
+    businessName: string;
+    category: string;
+    description?: string;
+    village?: string;
+  }): Promise<{ user: User }> {
+    return j(fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    }));
+  },
   async umkms(): Promise<{ umkms: (Umkm & { owner: User; showcase?: unknown })[] }> {
     return j(fetch("/api/umkm"));
   },
