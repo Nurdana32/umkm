@@ -37,41 +37,6 @@ import { api } from "@/lib/api";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-const DEMO_ACCOUNTS = [
-  {
-    email: "ani@umkmai.id",
-    name: "Bu Ani",
-    role: "Peserta UMKM",
-    desc: "Sambal Tradisional Bu Ani",
-    icon: Store,
-    color: "bg-amber-100 text-amber-700",
-  },
-  {
-    email: "budi@umkmai.id",
-    name: "Pak Budi",
-    role: "Peserta UMKM",
-    desc: "Kerajinan Bambu Budi",
-    icon: Store,
-    color: "bg-blue-100 text-blue-700",
-  },
-  {
-    email: "mentor@umkmai.id",
-    name: "Rizki Pratama",
-    role: "Mentor",
-    desc: "Pendamping UMKM desa",
-    icon: GraduationCap,
-    color: "bg-green-100 text-green-700",
-  },
-  {
-    email: "admin@umkmai.id",
-    name: "Dewi Anjani",
-    role: "Admin",
-    desc: "Pengelola program",
-    icon: ShieldCheck,
-    color: "bg-primary/10 text-primary",
-  },
-];
-
 const CATEGORY_OPTIONS = [
   { value: "kuliner", label: "🍳 Kuliner" },
   { value: "fashion", label: "👗 Fashion" },
@@ -84,6 +49,7 @@ export function LoginView() {
   const { login, setView } = useApp();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
   // Register form state
@@ -94,18 +60,26 @@ export function LoginView() {
   const [regDesc, setRegDesc] = useState("");
   const [regVillage, setRegVillage] = useState("");
 
-  const doLogin = async (em: string) => {
-    if (!em) {
-      toast.error("Masukkan email terlebih dahulu");
+  const doLogin = async (em: string, pass: string) => {
+    if (!em || !pass) {
+      toast.error("Email dan password wajib diisi");
       return;
     }
+
     setLoading(true);
+
     try {
-      const res = await api.login(em);
+      const res = await api.login(em, pass);
+
       login(res.user);
+
       toast.success(`Selamat datang, ${res.user.name}!`);
-      if (res.user.role === "peserta") setView("dashboard");
-      else setView("admin");
+
+      if (res.user.role === "peserta") {
+        setView("dashboard");
+      } else {
+        setView("admin");
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Gagal masuk");
     } finally {
@@ -115,12 +89,7 @@ export function LoginView() {
 
   const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
-    void doLogin(email);
-  };
-
-  const quickLogin = (em: string) => {
-    setEmail(em);
-    void doLogin(em);
+    void doLogin(email, password);
   };
 
   const submitRegister = async (e: React.FormEvent) => {
@@ -313,24 +282,20 @@ export function LoginView() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="ani@umkmai.id"
+                    placeholder="masukan email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="h-11"
                   />
                 </div>
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="pw">Password</Label>
+                <div className="space-y-2">
+                  <Label>Password</Label>
                   <Input
-                    id="pw"
                     type="password"
-                    placeholder="••••••••"
-                    defaultValue="demo123"
-                    className="h-11"
+                    placeholder="Masukkan password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
-                  {/* <p className="text-xs text-muted-foreground">
-                    Prototype: password apa pun diterima.
-                  </p> */}
                 </div>
                 <Button
                   type="submit"

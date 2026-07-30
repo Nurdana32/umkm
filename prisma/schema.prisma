@@ -1,99 +1,100 @@
-// Prisma schema for UMKM Naik Kelas Bersama AI
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   name      String
-  role      String   @default("peserta") // peserta | mentor | admin
+  role      String   @default("peserta")
   avatar    String?
   createdAt DateTime @default(now())
+  password  String?
   umkm      Umkm?
 }
 
 model Umkm {
-  id            String   @id @default(cuid())
-  ownerId       String   @unique
-  owner         User     @relation(fields: [ownerId], references: [id])
-  name          String
-  category      String // kuliner | fashion | kerajinan | pertanian | jasa
-  description   String
-  story         String?
-  logo          String?
-  village       String   @default("Desa Bringin")
-  district      String   @default("Kec. Srumbung")
-  regency       String   @default("Kab. Magelang")
-  digitization  Int      @default(0) // 0-100 progress
-  joinedAt      DateTime @default(now())
-  progress      Progress[]
-  submissions   ChallengeSubmission[]
-  showcase      Showcase?
+  id           String                @id @default(cuid())
+  ownerId      String                @unique
+  name         String
+  category     String
+  description  String
+  story        String?
+  logo         String?
+  village      String                @default("Desa Bringin")
+  district     String                @default("Kec. Srumbung")
+  regency      String                @default("Kab. Magelang")
+  digitization Int                   @default(0)
+  joinedAt     DateTime              @default(now())
+  submissions  ChallengeSubmission[]
+  progress     Progress[]
+  showcase     Showcase?
+  owner        User                  @relation(fields: [ownerId], references: [id])
 }
 
 model Module {
-  id          String    @id @default(cuid())
-  order       Int       @unique
+  id          String      @id @default(cuid())
+  order       Int         @unique
   title       String
   subtitle    String
   description String
   icon        String
   duration    String
-  level       String    @default("Pemula")
-  lessons     Lesson[]
+  level       String      @default("Pemula")
+  createdAt   DateTime    @default(now())
   challenges  Challenge[]
-  createdAt   DateTime  @default(now())
+  lessons     Lesson[]
 }
 
 model Lesson {
-  id          String   @id @default(cuid())
-  moduleId    String
-  module      Module   @relation(fields: [moduleId], references: [id])
-  order       Int
-  title       String
-  type        String   @default("materi") // materi | video | kasus | latihan
-  content     String
-  duration    String
-  progress    Progress[]
+  id       String     @id @default(cuid())
+  moduleId String
+  order    Int
+  title    String
+  type     String     @default("materi")
+  content  String
+  duration String
+  module   Module     @relation(fields: [moduleId], references: [id])
+  progress Progress[]
 }
 
 model Progress {
-  id         String   @id @default(cuid())
-  umkmId     String
-  lessonId   String
-  completed  Boolean  @default(false)
+  id          String    @id @default(cuid())
+  umkmId      String
+  lessonId    String
+  completed   Boolean   @default(false)
   completedAt DateTime?
-  umkm       Umkm     @relation(fields: [umkmId], references: [id])
-  lesson     Lesson   @relation(fields: [lessonId], references: [id])
-  createdAt  DateTime @default(now())
+  createdAt   DateTime  @default(now())
+  lesson      Lesson    @relation(fields: [lessonId], references: [id])
+  umkm        Umkm      @relation(fields: [umkmId], references: [id])
 
   @@unique([umkmId, lessonId])
 }
 
 model Prompt {
-  id         String   @id @default(cuid())
+  id         String           @id @default(cuid())
   title      String
-  category   String // kuliner | fashion | kerajinan | pertanian | jasa
-  purpose    String // caption | deskripsi | ide | branding | strategi
+  category   String
+  purpose    String
   body       String
   tips       String?
-  difficulty String   @default("Mudah")
+  difficulty String           @default("Mudah")
+  createdAt  DateTime         @default(now())
   favorites  FavoritePrompt[]
-  createdAt  DateTime @default(now())
 }
 
 model FavoritePrompt {
   id        String   @id @default(cuid())
   userId    String
   promptId  String
-  prompt    Prompt   @relation(fields: [promptId], references: [id])
   createdAt DateTime @default(now())
+  prompt    Prompt   @relation(fields: [promptId], references: [id])
 
   @@unique([userId, promptId])
 }
@@ -104,51 +105,51 @@ model Template {
   description String
   category    String
   icon        String
-  fields      String // JSON array of field definitions
-  preview     String   // JSON preview content
+  fields      String
+  preview     String
   usageCount  Int      @default(0)
   createdAt   DateTime @default(now())
 }
 
 model Challenge {
-  id          String   @id @default(cuid())
-  week        Int      @unique
-  title       String
-  description String
+  id           String                @id @default(cuid())
+  week         Int                   @unique
+  title        String
+  description  String
   instructions String
-  moduleId    String?
-  module      Module?  @relation(fields: [moduleId], references: [id])
-  deadline    String
-  submissions ChallengeSubmission[]
-  createdAt   DateTime @default(now())
+  moduleId     String?
+  deadline     String
+  createdAt    DateTime              @default(now())
+  module       Module?               @relation(fields: [moduleId], references: [id])
+  submissions  ChallengeSubmission[]
 }
 
 model ChallengeSubmission {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   challengeId String
   umkmId      String
-  status      String   @default("belum") // belum | proses | selesai
+  status      String    @default("belum")
   content     String?
   feedback    String?
   mentorId    String?
-  updatedAt   DateTime @updatedAt
+  updatedAt   DateTime  @updatedAt
+  createdAt   DateTime  @default(now())
   challenge   Challenge @relation(fields: [challengeId], references: [id])
-  umkm        Umkm     @relation(fields: [umkmId], references: [id])
-  createdAt   DateTime @default(now())
+  umkm        Umkm      @relation(fields: [umkmId], references: [id])
 
   @@unique([challengeId, umkmId])
 }
 
 model Showcase {
-  id          String   @id @default(cuid())
-  umkmId      String   @unique
-  umkm        Umkm     @relation(fields: [umkmId], references: [id])
-  headline    String
-  beforeStory String
-  afterStory  String
-  achievements String  @default("[]") // JSON array
-  image       String?
-  publishedAt DateTime @default(now())
+  id           String   @id @default(cuid())
+  umkmId       String   @unique
+  headline     String
+  beforeStory  String
+  afterStory   String
+  achievements String   @default("[]")
+  image        String?
+  publishedAt  DateTime @default(now())
+  umkm         Umkm     @relation(fields: [umkmId], references: [id])
 }
 
 model Notification {
@@ -156,7 +157,160 @@ model Notification {
   userId    String
   title     String
   message   String
-  type      String   @default("info") // info | success | challenge | feedback
+  type      String   @default("info")
   read      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+model challenge {
+  id                  String                @id(map: "idx_17717_sqlite_autoindex_challenge_1")
+  week                BigInt?               @unique(map: "idx_17717_challenge_week_key")
+  title               String?
+  description         String?
+  instructions        String?
+  moduleid            String?
+  deadline            String?
+  createdat           DateTime?             @default(now()) @db.Timestamptz(6)
+  module              module?               @relation(fields: [moduleid], references: [id])
+  challengesubmission challengesubmission[]
+}
+
+model challengesubmission {
+  id          String     @id(map: "idx_17723_sqlite_autoindex_challengesubmission_1")
+  challengeid String?
+  umkmid      String?
+  status      String?    @default("belum")
+  content     String?
+  feedback    String?
+  mentorid    String?
+  updatedat   DateTime?  @db.Timestamptz(6)
+  createdat   DateTime?  @default(now()) @db.Timestamptz(6)
+  challenge   challenge? @relation(fields: [challengeid], references: [id], onDelete: Restrict)
+  umkm        umkm?      @relation(fields: [umkmid], references: [id], onDelete: Restrict)
+
+  @@unique([challengeid, umkmid], map: "idx_17723_challengesubmission_challengeid_umkmid_key")
+}
+
+model favoriteprompt {
+  id        String    @id(map: "idx_17704_sqlite_autoindex_favoriteprompt_1")
+  userid    String?
+  promptid  String?
+  createdat DateTime? @default(now()) @db.Timestamptz(6)
+  prompt    prompt?   @relation(fields: [promptid], references: [id], onDelete: Restrict)
+
+  @@unique([userid, promptid], map: "idx_17704_favoriteprompt_userid_promptid_key")
+}
+
+model lesson {
+  id       String     @id(map: "idx_17681_sqlite_autoindex_lesson_1")
+  moduleid String?
+  order    BigInt?
+  title    String?
+  type     String?    @default("materi")
+  content  String?
+  duration String?
+  module   module?    @relation(fields: [moduleid], references: [id], onDelete: Restrict)
+  progress progress[]
+}
+
+model module {
+  id          String      @id(map: "idx_17674_sqlite_autoindex_module_1")
+  order       BigInt?     @unique(map: "idx_17674_module_order_key")
+  title       String?
+  subtitle    String?
+  description String?
+  icon        String?
+  duration    String?
+  level       String?     @default("Pemula")
+  createdat   DateTime?   @default(now()) @db.Timestamptz(6)
+  challenge   challenge[]
+  lesson      lesson[]
+}
+
+model notification {
+  id        String    @id(map: "idx_17737_sqlite_autoindex_notification_1")
+  userid    String?
+  title     String?
+  message   String?
+  type      String?   @default("info")
+  read      Boolean?  @default(false)
+  createdat DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model progress {
+  id          String    @id(map: "idx_17690_sqlite_autoindex_progress_1")
+  umkmid      String?
+  lessonid    String?
+  completed   Boolean?  @default(false)
+  completedat DateTime? @db.Timestamptz(6)
+  createdat   DateTime? @default(now()) @db.Timestamptz(6)
+  lesson      lesson?   @relation(fields: [lessonid], references: [id], onDelete: Restrict)
+  umkm        umkm?     @relation(fields: [umkmid], references: [id], onDelete: Restrict)
+
+  @@unique([umkmid, lessonid], map: "idx_17690_progress_umkmid_lessonid_key")
+}
+
+model prompt {
+  id             String           @id(map: "idx_17697_sqlite_autoindex_prompt_1")
+  title          String?
+  category       String?
+  purpose        String?
+  body           String?
+  tips           String?
+  difficulty     String?          @default("Mudah")
+  createdat      DateTime?        @default(now()) @db.Timestamptz(6)
+  favoriteprompt favoriteprompt[]
+}
+
+model showcase {
+  id           String    @id(map: "idx_17730_sqlite_autoindex_showcase_1")
+  umkmid       String?   @unique(map: "idx_17730_showcase_umkmid_key")
+  headline     String?
+  beforestory  String?
+  afterstory   String?
+  achievements String?   @default("[]")
+  image        String?
+  publishedat  DateTime? @default(now()) @db.Timestamptz(6)
+  umkm         umkm?     @relation(fields: [umkmid], references: [id], onDelete: Restrict)
+}
+
+model template {
+  id          String    @id(map: "idx_17710_sqlite_autoindex_template_1")
+  title       String?
+  description String?
+  category    String?
+  icon        String?
+  fields      String?
+  preview     String?
+  usagecount  BigInt?   @default(0)
+  createdat   DateTime? @default(now()) @db.Timestamptz(6)
+}
+
+model umkm {
+  id                  String                @id(map: "idx_17664_sqlite_autoindex_umkm_1")
+  ownerid             String?               @unique(map: "idx_17664_umkm_ownerid_key")
+  name                String?
+  category            String?
+  description         String?
+  story               String?
+  logo                String?
+  village             String?               @default("Desa Bringin")
+  district            String?               @default("Kec. Srumbung")
+  regency             String?               @default("Kab. Magelang")
+  digitization        BigInt?               @default(0)
+  joinedat            DateTime?             @default(now()) @db.Timestamptz(6)
+  challengesubmission challengesubmission[]
+  progress            progress[]
+  showcase            showcase?
+  user                user?                 @relation(fields: [ownerid], references: [id], onDelete: Restrict)
+}
+
+model user {
+  id        String    @id(map: "idx_17657_sqlite_autoindex_user_1")
+  email     String?   @unique(map: "idx_17657_user_email_key")
+  name      String?
+  role      String?   @default("peserta")
+  avatar    String?
+  createdat DateTime? @default(now()) @db.Timestamptz(6)
+  umkm      umkm?
 }
