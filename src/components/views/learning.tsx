@@ -80,7 +80,7 @@ export function LearningView() {
         prev.map((m) => {
           if (!m.lessons.some((l) => l.id === lessonId)) return m;
           const lessons = m.lessons.map((l) =>
-            l.id === lessonId ? { ...l, completed } : l
+            l.id === lessonId ? { ...l, completed } : l,
           );
           const completedCount = lessons.filter((l) => l.completed).length;
           const totalCount = lessons.length;
@@ -88,25 +88,31 @@ export function LearningView() {
             ? Math.round((completedCount / totalCount) * 100)
             : 0;
           return { ...m, lessons, completedCount, totalCount, progressPercent };
-        })
+        }),
       );
       // Also update the open dialog module
       setSelectedModule((prev) => {
         if (!prev) return prev;
         const lessons = prev.lessons.map((l) =>
-          l.id === lessonId ? { ...l, completed } : l
+          l.id === lessonId ? { ...l, completed } : l,
         );
         const completedCount = lessons.filter((l) => l.completed).length;
         const totalCount = lessons.length;
         const progressPercent = totalCount
           ? Math.round((completedCount / totalCount) * 100)
           : 0;
-        return { ...prev, lessons, completedCount, totalCount, progressPercent };
+        return {
+          ...prev,
+          lessons,
+          completedCount,
+          totalCount,
+          progressPercent,
+        };
       });
       try {
         await api.toggleLesson(user.umkm!.id, lessonId, completed);
         toast.success(
-          completed ? "Materi selesai! 🎉" : "Status materi dibatalkan"
+          completed ? "Materi selesai! 🎉" : "Status materi dibatalkan",
         );
       } catch {
         // Revert on failure
@@ -114,22 +120,28 @@ export function LearningView() {
           prev.map((m) => {
             if (!m.lessons.some((l) => l.id === lessonId)) return m;
             const lessons = m.lessons.map((l) =>
-              l.id === lessonId ? { ...l, completed: !completed } : l
+              l.id === lessonId ? { ...l, completed: !completed } : l,
             );
             const completedCount = lessons.filter((l) => l.completed).length;
             const totalCount = lessons.length;
             const progressPercent = totalCount
               ? Math.round((completedCount / totalCount) * 100)
               : 0;
-            return { ...m, lessons, completedCount, totalCount, progressPercent };
-          })
+            return {
+              ...m,
+              lessons,
+              completedCount,
+              totalCount,
+              progressPercent,
+            };
+          }),
         );
         toast.error("Gagal menyimpan progress");
       } finally {
         setTogglingId(null);
       }
     },
-    [user?.umkm]
+    [user?.umkm],
   );
 
   const isLoggedIn = !!user?.umkm;
@@ -148,25 +160,6 @@ export function LearningView() {
             title="5 Modul Praktis AI untuk UMKM Desa"
             description="Perjalanan belajar bertahap dari nol hingga mahir menggunakan AI untuk menumbuhkan usaha Anda. Setiap modul berisi materi, video, studi kasus, dan latihan praktis."
           />
-          {!isLoggedIn && (
-            <div className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/80 p-4 shadow-sm backdrop-blur sm:flex-row sm:justify-between sm:gap-4">
-              <div className="flex items-center gap-3 text-left">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Lock className="size-5" />
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Masuk untuk melacak progress belajar Anda
-                </p>
-              </div>
-              <Button
-                onClick={() => setView("login")}
-                size="sm"
-                className="shrink-0 bg-brand-gradient text-white"
-              >
-                Masuk <ArrowRight className="size-4" />
-              </Button>
-            </div>
-          )}
 
           {/* Quick stats */}
           {!loading && modules.length > 0 && (
@@ -178,10 +171,12 @@ export function LearningView() {
               />
               <QuickStat
                 icon={Clock}
-                value={modules.reduce((a, m) => {
-                  const mins = parseInt(m.duration) || 0;
-                  return a + mins;
-                }, 0) + "m"}
+                value={
+                  modules.reduce((a, m) => {
+                    const mins = parseInt(m.duration) || 0;
+                    return a + mins;
+                  }, 0) + "m"
+                }
                 label="Estimasi Waktu"
               />
               <QuickStat
@@ -217,24 +212,45 @@ export function LearningView() {
             <LearningPath modules={modules} isLoggedIn={isLoggedIn} />
 
             {/* Module list */}
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {modules.map((m, idx) => {
-                const Icon = MODULE_ICONS[m.icon] ?? Sparkles;
-                const isDone = m.progressPercent === 100;
-                const isInProgress = isLoggedIn && m.progressPercent > 0 && !isDone;
-                return (
-                  <ModuleCard
-                    key={m.id}
-                    module={m}
-                    icon={Icon}
-                    isLoggedIn={isLoggedIn}
-                    isDone={isDone}
-                    isInProgress={isInProgress}
-                    onOpen={() => setSelectedModule(m)}
-                  />
-                );
-              })}
-            </div>
+            {!isLoggedIn ? (
+              <div className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3 rounded-2xl border border-border/60 bg-card/80 p-4 shadow-sm backdrop-blur sm:flex-row sm:justify-between sm:gap-4">
+                <div className="flex items-center gap-3 text-left">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Lock className="size-5" />
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    Masuk untuk melihat materi belajar Anda
+                  </p>
+                </div>
+                <Button
+                  onClick={() => setView("login")}
+                  size="sm"
+                  className="shrink-0 bg-brand-gradient text-white"
+                >
+                  Masuk <ArrowRight className="size-4" />
+                </Button>
+              </div>
+            ) : (
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {modules.map((m, idx) => {
+                  const Icon = MODULE_ICONS[m.icon] ?? Sparkles;
+                  const isDone = m.progressPercent === 100;
+                  const isInProgress =
+                    isLoggedIn && m.progressPercent > 0 && !isDone;
+                  return (
+                    <ModuleCard
+                      key={m.id}
+                      module={m}
+                      icon={Icon}
+                      isLoggedIn={isLoggedIn}
+                      isDone={isDone}
+                      isInProgress={isInProgress}
+                      onOpen={() => setSelectedModule(m)}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </>
         )}
       </section>
@@ -328,7 +344,7 @@ function LearningPath({
                     ? "border-green-500 bg-green-500 text-white"
                     : isCurrent
                       ? "border-primary bg-brand-gradient text-white shadow-lg shadow-primary/30"
-                      : "border-border bg-card text-muted-foreground"
+                      : "border-border bg-card text-muted-foreground",
                 )}
               >
                 {isDone ? (
@@ -381,7 +397,7 @@ function ModuleCard({
           ? "border-green-200"
           : isInProgress
             ? "border-primary/30"
-            : "border-border/60"
+            : "border-border/60",
       )}
     >
       {/* Top gradient strip */}
@@ -411,7 +427,9 @@ function ModuleCard({
           <p className="mt-1 text-sm text-muted-foreground">{m.subtitle}</p>
         </div>
 
-        <p className="line-clamp-2 text-xs text-muted-foreground">{m.description}</p>
+        <p className="line-clamp-2 text-xs text-muted-foreground">
+          {m.description}
+        </p>
 
         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
@@ -428,7 +446,9 @@ function ModuleCard({
         {isLoggedIn && (
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-muted-foreground">Progress</span>
+              <span className="font-medium text-muted-foreground">
+                Progress
+              </span>
               <span className="font-semibold text-foreground">
                 {m.completedCount}/{m.totalCount} · {m.progressPercent}%
               </span>
@@ -554,7 +574,7 @@ function LessonRow({
         "rounded-xl border p-4 transition-colors",
         isCompleted
           ? "border-green-200 bg-green-50/40"
-          : "border-border/60 bg-card hover:border-primary/30"
+          : "border-border/60 bg-card hover:border-primary/30",
       )}
     >
       <div className="flex items-start gap-3">
@@ -579,7 +599,7 @@ function LessonRow({
           <h5
             className={cn(
               "mt-2 font-display text-sm font-bold leading-tight text-foreground",
-              isCompleted && "text-muted-foreground line-through decoration-1"
+              isCompleted && "text-muted-foreground line-through decoration-1",
             )}
           >
             {lesson.title}
@@ -601,30 +621,6 @@ function LessonRow({
               {lesson.content}
             </p>
           )}
-
-          {/* Action row */}
-          <div className="mt-3 flex items-center justify-between border-t border-border/40 pt-3">
-            {isLoggedIn ? (
-              <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
-                <Checkbox
-                  checked={isCompleted}
-                  disabled={isToggling}
-                  onCheckedChange={(v) => onToggle(lesson.id, v === true)}
-                />
-                <span>Tandai selesai</span>
-                {isToggling && (
-                  <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
-                )}
-              </label>
-            ) : (
-              <button
-                onClick={onLogin}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-              >
-                <Lock className="size-3.5" /> Masuk untuk melacak progress
-              </button>
-            )}
-          </div>
         </div>
       </div>
     </div>

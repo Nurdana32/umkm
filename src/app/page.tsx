@@ -38,7 +38,7 @@ export default function Home() {
         {view === "prompts" && <PromptsView />}
         {view === "templates" && <TemplatesView />}
         {view === "challenges" && <ChallengesView />}
-        {view === "showcase" && <ShowcaseView />}
+        {/* {view === "showcase" && <ShowcaseView />} */}
         {view === "admin" && <AdminView />}
         {view === "about" && <AboutView />}
         {view === "login" && <LoginView />}

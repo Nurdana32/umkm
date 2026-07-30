@@ -18,7 +18,15 @@ import {
 } from "@/components/ui/sheet";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Bell, Menu, Sparkles, LayoutDashboard, LogOut, GraduationCap, ShieldCheck } from "lucide-react";
+import {
+  Bell,
+  Menu,
+  Sparkles,
+  LayoutDashboard,
+  LogOut,
+  GraduationCap,
+  ShieldCheck,
+} from "lucide-react";
 import { NotificationsPanel } from "./notifications";
 import { useState, useEffect } from "react";
 import { api } from "@/lib/api";
@@ -31,7 +39,7 @@ const NAV_ITEMS: { key: string; label: string; view: ViewKey }[] = [
   { key: "prompts", label: "Prompt Library", view: "prompts" },
   { key: "templates", label: "Template", view: "templates" },
   { key: "challenges", label: "Challenge", view: "challenges" },
-  { key: "showcase", label: "Showcase", view: "showcase" },
+  // { key: "showcase", label: "Showcase", view: "showcase" },
   { key: "about", label: "Tentang", view: "about" },
 ];
 
@@ -44,7 +52,8 @@ export function Navbar() {
   useEffect(() => {
     if (!user) return;
     let active = true;
-    api.notifications(user.id)
+    api
+      .notifications(user.id)
       .then((r) => {
         if (active) setNotifs(r.notifications);
       })
@@ -65,7 +74,10 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <button onClick={() => go("landing")} className="flex items-center gap-2.5 group">
+        <button
+          onClick={() => go("landing")}
+          className="flex items-center gap-2.5 group"
+        >
           <div className="relative flex size-9 items-center justify-center rounded-xl bg-brand-gradient shadow-md transition-transform group-hover:scale-105">
             <Sparkles className="size-5 text-white" />
           </div>
@@ -89,7 +101,7 @@ export function Navbar() {
                 "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 view === item.view
                   ? "bg-primary/10 text-primary"
-                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
               )}
             >
               {item.label}
@@ -106,10 +118,17 @@ export function Navbar() {
               setOpen={setNotifOpen}
               onRead={async (id) => {
                 await api.markNotifRead(user.id, id);
-                setNotifs((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+                setNotifs((prev) =>
+                  prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
+                );
               }}
               trigger={
-                <Button variant="ghost" size="icon" className="relative" aria-label="Notifikasi">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative"
+                  aria-label="Notifikasi"
+                >
                   <Bell className="size-5" />
                   {unread > 0 && (
                     <span className="absolute right-1.5 top-1.5 flex size-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">
@@ -124,33 +143,53 @@ export function Navbar() {
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="gap-2 pl-1 pr-2 hover:bg-accent">
+                <Button
+                  variant="ghost"
+                  className="gap-2 pl-1 pr-2 hover:bg-accent"
+                >
                   <Avatar className="size-7">
-                    <AvatarImage src={user.avatar ?? undefined} alt={user.name} />
+                    <AvatarImage
+                      src={user.avatar ?? undefined}
+                      alt={user.name}
+                    />
                     <AvatarFallback className="bg-brand-gradient text-white text-xs font-bold">
                       {user.name.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="hidden sm:inline text-sm font-semibold">{user.name}</span>
+                  <span className="hidden sm:inline text-sm font-semibold">
+                    {user.name}
+                  </span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-60">
                 <DropdownMenuLabel className="flex flex-col gap-1">
                   <span>{user.name}</span>
-                  <span className="text-xs font-normal text-muted-foreground">{user.email}</span>
+                  <span className="text-xs font-normal text-muted-foreground">
+                    {user.email}
+                  </span>
                   <Badge
                     variant="secondary"
                     className={cn(
                       "mt-1 w-fit",
                       user.role === "admin" && "bg-primary/10 text-primary",
                       user.role === "mentor" && "bg-green-100 text-green-700",
-                      user.role === "peserta" && "bg-amber-100 text-amber-700"
+                      user.role === "peserta" && "bg-amber-100 text-amber-700",
                     )}
                   >
-                    {user.role === "admin" && <ShieldCheck className="mr-1 size-3" />}
-                    {user.role === "mentor" && <GraduationCap className="mr-1 size-3" />}
-                    {user.role === "peserta" && <Sparkles className="mr-1 size-3" />}
-                    {user.role === "admin" ? "Admin" : user.role === "mentor" ? "Mentor" : "Peserta UMKM"}
+                    {user.role === "admin" && (
+                      <ShieldCheck className="mr-1 size-3" />
+                    )}
+                    {user.role === "mentor" && (
+                      <GraduationCap className="mr-1 size-3" />
+                    )}
+                    {user.role === "peserta" && (
+                      <Sparkles className="mr-1 size-3" />
+                    )}
+                    {user.role === "admin"
+                      ? "Admin"
+                      : user.role === "mentor"
+                        ? "Mentor"
+                        : "Peserta UMKM"}
                   </Badge>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -167,7 +206,8 @@ export function Navbar() {
                     onClick={() => go("admin")}
                     className="flex w-full items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent"
                   >
-                    <LayoutDashboard className="mr-2 size-4" /> Dashboard Admin/Mentor
+                    <LayoutDashboard className="mr-2 size-4" /> Dashboard
+                    Admin/Mentor
                   </button>
                 )}
                 <button
@@ -201,11 +241,16 @@ export function Navbar() {
           {/* Mobile menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Menu"
+              >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[340px]">
+            <SheetContent side="right" className="w-75 sm:w-85">
               <SheetHeader>
                 <SheetTitle className="flex items-center gap-2">
                   <div className="flex size-8 items-center justify-center rounded-lg bg-brand-gradient">
@@ -223,7 +268,7 @@ export function Navbar() {
                       "rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors",
                       view === item.view
                         ? "bg-primary/10 text-primary"
-                        : "text-foreground hover:bg-accent"
+                        : "text-foreground hover:bg-accent",
                     )}
                   >
                     {item.label}

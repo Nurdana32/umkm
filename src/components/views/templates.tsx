@@ -54,15 +54,37 @@ const ICON_MAP: Record<string, typeof Store> = {
   "book-open": BookOpen,
 };
 
-const TEMPLATE_CATEGORY_META: Record<string, { label: string; color: string }> = {
-  branding: { label: "Branding", color: "bg-blue-100 text-blue-700 border-blue-200" },
-  sosmed: { label: "Sosmed", color: "bg-pink-100 text-pink-700 border-pink-200" },
-  konten: { label: "Konten", color: "bg-amber-100 text-amber-700 border-amber-200" },
-  produk: { label: "Produk", color: "bg-green-100 text-green-700 border-green-200" },
-  marketing: { label: "Marketing", color: "bg-purple-100 text-purple-700 border-purple-200" },
-};
+const TEMPLATE_CATEGORY_META: Record<string, { label: string; color: string }> =
+  {
+    branding: {
+      label: "Branding",
+      color: "bg-blue-100 text-blue-700 border-blue-200",
+    },
+    sosmed: {
+      label: "Sosmed",
+      color: "bg-pink-100 text-pink-700 border-pink-200",
+    },
+    konten: {
+      label: "Konten",
+      color: "bg-amber-100 text-amber-700 border-amber-200",
+    },
+    produk: {
+      label: "Produk",
+      color: "bg-green-100 text-green-700 border-green-200",
+    },
+    marketing: {
+      label: "Marketing",
+      color: "bg-purple-100 text-purple-700 border-purple-200",
+    },
+  };
 
-function TemplateIcon({ name, className }: { name: string; className?: string }) {
+function TemplateIcon({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
   const Icon = ICON_MAP[name] ?? FileText;
   return <Icon className={className} />;
 }
@@ -104,7 +126,9 @@ function PreviewProfilUsaha(v: ValMap) {
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Cerita Usaha
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-foreground/90">{v.cerita}</p>
+            <p className="mt-1 text-sm leading-relaxed text-foreground/90">
+              {v.cerita}
+            </p>
           </div>
         )}
         {v.unggulan && (
@@ -112,12 +136,16 @@ function PreviewProfilUsaha(v: ValMap) {
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Produk Unggulan
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-foreground/90">{v.unggulan}</p>
+            <p className="mt-1 text-sm leading-relaxed text-foreground/90">
+              {v.unggulan}
+            </p>
           </div>
         )}
         {v.keunikan && (
           <div className="rounded-xl bg-brand-gradient-soft p-3">
-            <p className="text-[11px] font-semibold text-primary">Keunikan Usaha</p>
+            <p className="text-[11px] font-semibold text-primary">
+              Keunikan Usaha
+            </p>
             <p className="mt-1 text-sm leading-relaxed">{v.keunikan}</p>
           </div>
         )}
@@ -137,14 +165,16 @@ function PreviewProfilUsaha(v: ValMap) {
   );
 }
 
-function PreviewBioInstagram(v: ValMap) {
+function PreviewBioInstagram({ values }: { values: ValMap }) {
   const lines: string[] = [];
-  if (v.nama) lines.push(`🌶️ ${v.nama}`);
-  if (v.tagline) lines.push(v.tagline);
-  if (v.keunikan) lines.push(`✨ ${v.keunikan}`);
-  if (v.lokasi) lines.push(`📍 ${v.lokasi}`);
-  if (v.cta) lines.push(`👇 ${v.cta}`);
-  const username = (v.nama || "nama_usaha").toLowerCase().replace(/\s+/g, "_");
+  if (values.nama) lines.push(`🌶️ ${values.nama}`);
+  if (values.tagline) lines.push(values.tagline);
+  if (values.keunikan) lines.push(`✨ ${values.keunikan}`);
+  if (values.lokasi) lines.push(`📍 ${values.lokasi}`);
+  if (values.cta) lines.push(`👇 ${values.cta}`);
+  const username = (values.nama || "nama_usaha")
+    .toLowerCase()
+    .replace(/\s+/g, "_");
   return (
     <div className="overflow-hidden rounded-2xl border bg-white shadow-lg">
       <div className="flex items-center gap-3 border-b bg-muted/40 p-4">
@@ -152,7 +182,9 @@ function PreviewBioInstagram(v: ValMap) {
           <Instagram className="size-6" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="truncate font-display text-base font-bold leading-tight">{username}</p>
+          <p className="truncate font-display text-base font-bold leading-tight">
+            {username}
+          </p>
           <p className="text-xs text-muted-foreground">Akun Bisnis</p>
         </div>
         <Button size="sm" className="bg-brand-gradient text-white">
@@ -171,9 +203,9 @@ function PreviewBioInstagram(v: ValMap) {
             </p>
           ))
         )}
-        {v.link && (
+        {values.link && (
           <p className="mt-2 truncate rounded-lg bg-muted px-3 py-1.5 text-xs text-primary">
-            {v.link}
+            {values.link}
           </p>
         )}
       </div>
@@ -181,35 +213,71 @@ function PreviewBioInstagram(v: ValMap) {
   );
 }
 
-function PreviewKalenderKonten(v: ValMap, template: Template) {
+function PreviewKalenderKonten({
+  values,
+  template,
+}: {
+  values: ValMap;
+  template: Template;
+}) {
   const preview = template.preview as Record<string, string>;
+
   const weeks = [
-    { label: "Minggu 1", theme: "Perkenalan & Brand", desc: preview.week1 ?? "Hari 1–7: Perkenalan brand, cerita usaha, produk unggulan." },
-    { label: "Minggu 2", theme: "Behind The Scene", desc: preview.week2 ?? "Hari 8–14: Proses produksi, tips, edukasi." },
-    { label: "Minggu 3", theme: "Testimoni & Edukasi", desc: preview.week3 ?? "Hari 15–21: Testimoni pelanggan, manfaat, FAQ." },
-    { label: "Minggu 4", theme: "Promo & Closing", desc: preview.week4 ?? "Hari 22–30: Promo, flash sale, recap, ajakan follow." },
+    {
+      label: "Minggu 1",
+      theme: "Perkenalan & Brand",
+      desc:
+        preview.week1 ??
+        "Hari 1-7: Perkenalan brand, cerita usaha, produk unggulan.",
+    },
+    {
+      label: "Minggu 2",
+      theme: "Behind The Scene",
+      desc: preview.week2 ?? "Hari 8-14: Proses produksi, tips, edukasi.",
+    },
+    {
+      label: "Minggu 3",
+      theme: "Testimoni & Edukasi",
+      desc: preview.week3 ?? "Hari 15-21: Testimoni pelanggan, manfaat, FAQ.",
+    },
+    {
+      label: "Minggu 4",
+      theme: "Promo & Closing",
+      desc:
+        preview.week4 ?? "Hari 22-30: Promo, flash sale, recap, ajakan follow.",
+    },
   ];
   return (
     <Card className="overflow-hidden border-0 shadow-lg">
       <CardHeader className="bg-brand-gradient text-white">
         <CardTitle className="flex items-center gap-2 font-display">
           <Calendar className="size-5" />
-          {v.usaha || "Kalender Konten 30 Hari"}
+          {values.usaha || "Kalender Konten 30 Hari"}
         </CardTitle>
         <p className="text-xs text-white/80">
-          {[v.kategori, v.platform, v.tujuan].filter(Boolean).join(" · ") || "Lengkapi formulir untuk melihat rencana konten Anda"}
+          {[values.kategori, values.platform, values.tujuan]
+            .filter(Boolean)
+            .join(" · ") ||
+            "Lengkapi formulir untuk melihat rencana konten Anda"}
         </p>
       </CardHeader>
       <CardContent className="grid grid-cols-1 gap-2 p-4 sm:grid-cols-2">
         {weeks.map((w, i) => (
-          <div key={i} className="rounded-xl border bg-gradient-to-br from-background to-muted/40 p-3">
+          <div
+            key={i}
+            className="rounded-xl border bg-linear-to-br from-background to-muted/40 p-3"
+          >
             <div className="flex items-center justify-between gap-2">
               <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
                 {w.label}
               </span>
-              <span className="text-[11px] font-medium text-foreground/80">{w.theme}</span>
+              <span className="text-[11px] font-medium text-foreground/80">
+                {w.theme}
+              </span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{w.desc}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              {w.desc}
+            </p>
           </div>
         ))}
       </CardContent>
@@ -217,44 +285,46 @@ function PreviewKalenderKonten(v: ValMap, template: Template) {
   );
 }
 
-function PreviewDeskripsiProduk(v: ValMap) {
+function PreviewDeskripsiProduk({ values }: { values: ValMap }) {
   return (
     <Card className="overflow-hidden border-0 shadow-lg">
-      <div className="flex aspect-[4/3] items-center justify-center bg-brand-gradient-soft">
+      <div className="flex aspect-4/3 items-center justify-center bg-brand-gradient-soft">
         <Package className="size-16 text-primary/40" />
       </div>
       <CardContent className="space-y-3 p-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-display text-base font-bold leading-tight">
-            {v.produk || "Nama Produk"}
+            {values.produk || "Nama Produk"}
           </h3>
-          {v.harga && (
+          {values.harga && (
             <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-0.5 text-sm font-bold text-green-700">
-              {v.harga}
+              {values.harga}
             </span>
           )}
         </div>
-        {v.bahan && (
+        {values.bahan && (
           <div className="flex items-center gap-2 text-xs">
             <Tag className="size-3.5 shrink-0 text-primary" />
             <span>
-              <b>Bahan:</b> {v.bahan}
+              <b>Bahan:</b> {values.bahan}
             </span>
           </div>
         )}
-        {v.manfaat && (
-          <p className="text-sm leading-relaxed text-muted-foreground">{v.manfaat}</p>
+        {values.manfaat && (
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {values.manfaat}
+          </p>
         )}
-        {(v.ukuran || v.cara) && (
+        {(values.ukuran || values.cara) && (
           <div className="rounded-xl bg-muted/50 p-3 text-xs">
-            {v.ukuran && (
+            {values.ukuran && (
               <p>
-                <b>Ukuran:</b> {v.ukuran}
+                <b>Ukuran:</b> {values.ukuran}
               </p>
             )}
-            {v.cara && (
+            {values.cara && (
               <p className="mt-1">
-                <b>Cara Simpan:</b> {v.cara}
+                <b>Cara Simpan:</b> {values.cara}
               </p>
             )}
           </div>
@@ -267,28 +337,53 @@ function PreviewDeskripsiProduk(v: ValMap) {
   );
 }
 
-function PreviewIdePromosi(v: ValMap, template: Template) {
+function PreviewIdePromosi({
+  values,
+  template,
+}: {
+  values: ValMap;
+  template: Template;
+}) {
   const preview = template.preview as Record<string, string>;
   const weeks = [
-    { label: "Minggu 1", title: "Buy 1 Get 1", desc: preview.minggu1 ?? "Minggu 1: Buy 1 Get 1 untuk pelanggan baru." },
-    { label: "Minggu 2", title: "Flash Sale 24 Jam", desc: preview.minggu2 ?? "Minggu 2: Flash sale 24 jam di Instagram Story." },
-    { label: "Minggu 3", title: "Bundling Hemat", desc: preview.minggu3 ?? "Minggu 3: Bundling hemat untuk hadiah." },
-    { label: "Minggu 4", title: "Giveaway + Follow", desc: preview.minggu4 ?? "Minggu 4: Giveaway + ajakan follow + tag teman." },
+    {
+      label: "Minggu 1",
+      title: "Buy 1 Get 1",
+      desc: preview.minggu1 ?? "Minggu 1: Buy 1 Get 1 untuk pelanggan baru.",
+    },
+    {
+      label: "Minggu 2",
+      title: "Flash Sale 24 Jam",
+      desc:
+        preview.minggu2 ?? "Minggu 2: Flash sale 24 jam di Instagram Story.",
+    },
+    {
+      label: "Minggu 3",
+      title: "Bundling Hemat",
+      desc: preview.minggu3 ?? "Minggu 3: Bundling hemat untuk hadiah.",
+    },
+    {
+      label: "Minggu 4",
+      title: "Giveaway + Follow",
+      desc:
+        preview.minggu4 ?? "Minggu 4: Giveaway + ajakan follow + tag teman.",
+    },
   ];
   return (
     <Card className="overflow-hidden border-0 shadow-lg">
       <CardHeader className="bg-brand-gradient text-white">
         <CardTitle className="flex items-center gap-2 font-display">
           <Megaphone className="size-5" />
-          Rencana Promosi {v.usaha || "Usaha Anda"}
+          Rencana Promosi {values.usaha || "Usaha Anda"}
         </CardTitle>
         <p className="text-xs text-white/80">
           {[
-            v.target ? `Target: ${v.target}` : null,
-            v.anggaran ? `Anggaran: ${v.anggaran}` : null,
+            values.target ? `Target: ${values.target}` : null,
+            values.anggaran ? `Anggaran: ${values.anggaran}` : null,
           ]
             .filter(Boolean)
-            .join(" · ") || "Lengkapi formulir untuk melihat rencana promosi Anda"}
+            .join(" · ") ||
+            "Lengkapi formulir untuk melihat rencana promosi Anda"}
         </p>
       </CardHeader>
       <CardContent className="space-y-2 p-4">
@@ -301,7 +396,9 @@ function PreviewIdePromosi(v: ValMap, template: Template) {
               <p className="text-sm font-semibold leading-tight">
                 <span className="text-primary">{w.label}:</span> {w.title}
               </p>
-              <p className="text-xs leading-relaxed text-muted-foreground">{w.desc}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {w.desc}
+              </p>
             </div>
           </div>
         ))}
@@ -310,37 +407,48 @@ function PreviewIdePromosi(v: ValMap, template: Template) {
   );
 }
 
-function PreviewBrandStory(v: ValMap) {
-  const empty = !v.nama && !v.awal && !v.proses && !v.harapan;
+function PreviewBrandStory({ values }: { values: ValMap }) {
+  const empty =
+    !values.nama && !values.awal && !values.proses && !values.harapan;
   return (
     <Card className="overflow-hidden border-0 shadow-lg">
       <div className="bg-brand-gradient p-5 text-white">
-        <p className="text-[11px] uppercase tracking-wider text-white/80">Brand Story</p>
+        <p className="text-[11px] uppercase tracking-wider text-white/80">
+          Brand Story
+        </p>
         <h3 className="mt-1 font-display text-xl font-bold leading-tight">
-          {v.nama ? `${v.nama} — Sebuah Cerita` : "Judul Cerita Brand Anda"}
+          {values.nama
+            ? `${values.nama} — Sebuah Cerita`
+            : "Judul Cerita Brand Anda"}
         </h3>
       </div>
       <CardContent className="space-y-4 p-5">
-        {v.awal && (
+        {values.awal && (
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-primary">Awal Mula</p>
-            <p className="mt-1 text-sm leading-relaxed text-foreground/90">{v.awal}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-primary">
+              Awal Mula
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-foreground/90">
+              {values.awal}
+            </p>
           </div>
         )}
-        {v.proses && (
+        {values.proses && (
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wide text-primary">
               Proses & Filosofi
             </p>
-            <p className="mt-1 text-sm leading-relaxed text-foreground/90">{v.proses}</p>
+            <p className="mt-1 text-sm leading-relaxed text-foreground/90">
+              {values.proses}
+            </p>
           </div>
         )}
-        {v.harapan && (
+        {values.harapan && (
           <div className="rounded-xl bg-brand-gradient-soft p-3">
             <p className="text-[11px] font-bold uppercase tracking-wide text-primary">
               Harapan ke Depan
             </p>
-            <p className="mt-1 text-sm leading-relaxed">{v.harapan}</p>
+            <p className="mt-1 text-sm leading-relaxed">{values.harapan}</p>
           </div>
         )}
         {empty && (
@@ -354,9 +462,13 @@ function PreviewBrandStory(v: ValMap) {
 }
 
 function renderPreview(template: Template, values: ValMap) {
+  console.log({
+    title: template.title,
+    values,
+  });
   switch (template.title) {
     case "Profil Usaha Digital":
-      return <PreviewProfilUsaha values={values} />;
+      return <PreviewProfilUsaha {...values} />;
     case "Template Bio Instagram":
       return <PreviewBioInstagram values={values} />;
     case "Kalender Konten 30 Hari":
@@ -376,7 +488,9 @@ function renderPreview(template: Template, values: ValMap) {
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                   {f.label}
                 </p>
-                <p className="text-sm text-foreground/90">{values[f.key] || "—"}</p>
+                <p className="text-sm text-foreground/90">
+                  {values[f.key] || "—"}
+                </p>
               </div>
             ))}
           </CardContent>
@@ -498,7 +612,10 @@ export function TemplatesView() {
       <section className="relative overflow-hidden bg-brand-gradient-soft">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-10 size-72 rounded-full bg-primary/20 blur-3xl animate-blob" />
-          <div className="absolute right-0 top-32 size-80 rounded-full bg-green-300/30 blur-3xl animate-blob" style={{ animationDelay: "3s" }} />
+          <div
+            className="absolute right-0 top-32 size-80 rounded-full bg-green-300/30 blur-3xl animate-blob"
+            style={{ animationDelay: "3s" }}
+          />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <SectionHeader
@@ -510,7 +627,8 @@ export function TemplatesView() {
             <div className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full border border-border bg-white/70 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur">
               <Sparkles className="size-4 text-primary" />
               <span>
-                <b className="text-foreground">{templates.length}</b> template tersedia · gratis untuk semua peserta
+                <b className="text-foreground">{templates.length}</b> template
+                tersedia · gratis untuk semua peserta
               </span>
             </div>
           )}
@@ -528,7 +646,9 @@ export function TemplatesView() {
           <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
             <FileText className="size-12 text-muted-foreground" />
             <p className="font-display text-lg font-bold">Belum ada template</p>
-            <p className="text-sm text-muted-foreground">Coba refresh halaman atau hubungi admin.</p>
+            <p className="text-sm text-muted-foreground">
+              Coba refresh halaman atau hubungi admin.
+            </p>
             <Button variant="outline" onClick={() => setView("dashboard")}>
               Kembali ke Dashboard
             </Button>
@@ -547,7 +667,10 @@ export function TemplatesView() {
                       <div className="flex size-12 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-md">
                         <TemplateIcon name={t.icon} className="size-6" />
                       </div>
-                      <Badge variant="outline" className={cn("rounded-full border", cat.color)}>
+                      <Badge
+                        variant="outline"
+                        className={cn("rounded-full border", cat.color)}
+                      >
                         {cat.label}
                       </Badge>
                     </div>
@@ -561,7 +684,8 @@ export function TemplatesView() {
                     </p>
                     <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                       <span className="text-xs text-muted-foreground">
-                        Digunakan <b className="text-foreground">{t.usageCount}</b> kali
+                        Digunakan{" "}
+                        <b className="text-foreground">{t.usageCount}</b> kali
                       </span>
                       <Button
                         size="sm"
@@ -598,7 +722,13 @@ export function TemplatesView() {
                     Isi formulir di kiri, lihat preview langsung di kanan.
                   </DialogDescription>
                 </div>
-                <Badge variant="outline" className={cn("rounded-full border", categoryMeta(active.category).color)}>
+                <Badge
+                  variant="outline"
+                  className={cn(
+                    "rounded-full border",
+                    categoryMeta(active.category).color,
+                  )}
+                >
                   {categoryMeta(active.category).label}
                 </Badge>
               </DialogHeader>
@@ -642,7 +772,10 @@ export function TemplatesView() {
                 <Button variant="outline" onClick={closeDialog}>
                   Tutup
                 </Button>
-                <Button onClick={handleCopy} className="bg-brand-gradient text-white">
+                <Button
+                  onClick={handleCopy}
+                  className="bg-brand-gradient text-white"
+                >
                   <Copy className="size-4" />
                   Salin Hasil
                 </Button>

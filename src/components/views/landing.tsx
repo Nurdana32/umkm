@@ -30,26 +30,82 @@ import { api } from "@/lib/api";
 import type { Showcase } from "@/lib/types";
 
 const IMPACT_STATS = [
-  { value: "30+", label: "UMKM Pendampingan", icon: <Store className="size-5" /> },
-  { value: "5", label: "Modul Pembelajaran AI", icon: <GraduationCap className="size-5" /> },
-  { value: "50+", label: "Prompt Bisnis Siap Pakai", icon: <Lightbulb className="size-5" /> },
-  { value: "20+", label: "Template Digital UMKM", icon: <PackageCheck className="size-5" /> },
+  {
+    value: "30+",
+    label: "UMKM Pendampingan",
+    icon: <Store className="size-5" />,
+  },
+  {
+    value: "5",
+    label: "Modul Pembelajaran AI",
+    icon: <GraduationCap className="size-5" />,
+  },
+  {
+    value: "50+",
+    label: "Prompt Bisnis Siap Pakai",
+    icon: <Lightbulb className="size-5" />,
+  },
+  {
+    value: "20+",
+    label: "Template Digital UMKM",
+    icon: <PackageCheck className="size-5" />,
+  },
 ];
 
 const FLOW_STEPS = [
-  { icon: ClipboardCheck, title: "Assessment UMKM", desc: "Memetakan kondisi awal usaha & literasi digital peserta." },
-  { icon: Bot, title: "Pelatihan AI", desc: "Belajar praktis AI untuk kebutuhan branding & pemasaran." },
-  { icon: Megaphone, title: "Praktik Digitalisasi", desc: "Membuat aset digital: caption, katalog, konten." },
-  { icon: HandHeart, title: "Pendampingan", desc: "Mentor membimbing lewat challenge & feedback rutin." },
-  { icon: BarChart3, title: "Evaluasi Dampak", desc: "Mengukur perkembangan & dampak sosial program." },
+  {
+    icon: ClipboardCheck,
+    title: "Assessment UMKM",
+    desc: "Memetakan kondisi awal usaha & literasi digital peserta.",
+  },
+  {
+    icon: Bot,
+    title: "Pelatihan AI",
+    desc: "Belajar praktis AI untuk kebutuhan branding & pemasaran.",
+  },
+  {
+    icon: Megaphone,
+    title: "Praktik Digitalisasi",
+    desc: "Membuat aset digital: caption, katalog, konten.",
+  },
+  {
+    icon: HandHeart,
+    title: "Pendampingan",
+    desc: "Mentor membimbing lewat challenge & feedback rutin.",
+  },
+  {
+    icon: BarChart3,
+    title: "Evaluasi Dampak",
+    desc: "Mengukur perkembangan & dampak sosial program.",
+  },
 ];
 
 const MODULES_PREVIEW = [
-  { icon: Sparkles, title: "AI untuk Transformasi UMKM", color: "from-blue-500 to-blue-600" },
-  { icon: Target, title: "Membangun Branding Digital", color: "from-green-500 to-green-600" },
-  { icon: Megaphone, title: "AI untuk Konten Marketing", color: "from-cyan-500 to-blue-500" },
-  { icon: PackageCheck, title: "Digitalisasi Produk UMKM", color: "from-emerald-500 to-green-600" },
-  { icon: TrendingUp, title: "Strategi Pengembangan UMKM", color: "from-teal-500 to-emerald-600" },
+  {
+    icon: Sparkles,
+    title: "AI untuk Transformasi UMKM",
+    color: "from-blue-500 to-blue-600",
+  },
+  {
+    icon: Target,
+    title: "Membangun Branding Digital",
+    color: "from-green-500 to-green-600",
+  },
+  {
+    icon: Megaphone,
+    title: "AI untuk Konten Marketing",
+    color: "from-cyan-500 to-blue-500",
+  },
+  {
+    icon: PackageCheck,
+    title: "Digitalisasi Produk UMKM",
+    color: "from-emerald-500 to-green-600",
+  },
+  {
+    icon: TrendingUp,
+    title: "Strategi Pengembangan UMKM",
+    color: "from-teal-500 to-emerald-600",
+  },
 ];
 
 export function LandingView() {
@@ -57,7 +113,10 @@ export function LandingView() {
   const [stories, setStories] = useState<Showcase[]>([]);
 
   useEffect(() => {
-    api.showcases().then((r) => setStories(r.showcases.slice(0, 3))).catch(() => {});
+    api
+      .showcases()
+      .then((r) => setStories(r.showcases.slice(0, 3)))
+      .catch(() => {});
   }, []);
 
   return (
@@ -67,8 +126,14 @@ export function LandingView() {
         {/* decorative blobs */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute -left-20 top-10 size-72 rounded-full bg-primary/20 blur-3xl animate-blob" />
-          <div className="absolute right-0 top-40 size-80 rounded-full bg-green-300/30 blur-3xl animate-blob" style={{ animationDelay: "3s" }} />
-          <div className="absolute bottom-0 left-1/3 size-72 rounded-full bg-blue-200/40 blur-3xl animate-blob" style={{ animationDelay: "6s" }} />
+          <div
+            className="absolute right-0 top-40 size-80 rounded-full bg-green-300/30 blur-3xl animate-blob"
+            style={{ animationDelay: "3s" }}
+          />
+          <div
+            className="absolute bottom-0 left-1/3 size-72 rounded-full bg-blue-200/40 blur-3xl animate-blob"
+            style={{ animationDelay: "6s" }}
+          />
         </div>
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:py-24 lg:px-8">
@@ -83,8 +148,9 @@ export function LandingView() {
               <span className="block text-brand-gradient">Bersama AI</span>
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
-              Memberdayakan UMKM desa dengan teknologi AI untuk membangun branding digital,
-              meningkatkan pemasaran, dan menciptakan peluang ekonomi baru.
+              Memberdayakan UMKM desa dengan teknologi AI untuk membangun
+              branding digital, meningkatkan pemasaran, dan menciptakan peluang
+              ekonomi baru.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button
@@ -108,8 +174,12 @@ export function LandingView() {
             <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
               {IMPACT_STATS.slice(0, 3).map((s) => (
                 <div key={s.label} className="flex flex-col">
-                  <span className="font-display text-2xl font-extrabold text-foreground">{s.value}</span>
-                  <span className="text-xs text-muted-foreground">{s.label}</span>
+                  <span className="font-display text-2xl font-extrabold text-foreground">
+                    {s.value}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {s.label}
+                  </span>
                 </div>
               ))}
             </div>
@@ -127,7 +197,9 @@ export function LandingView() {
                     </div>
                     <div>
                       <div className="text-sm font-bold">Sambal Bu Ani</div>
-                      <div className="text-xs text-muted-foreground">Kuliner · Desa Bringin</div>
+                      <div className="text-xs text-muted-foreground">
+                        Kuliner · Desa Bringin
+                      </div>
                     </div>
                   </div>
                   <Badge className="bg-green-100 text-green-700">Aktif</Badge>
@@ -135,18 +207,28 @@ export function LandingView() {
 
                 <div className="mt-5">
                   <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="font-medium text-muted-foreground">Progress Digitalisasi</span>
+                    <span className="font-medium text-muted-foreground">
+                      Progress Digitalisasi
+                    </span>
                     <span className="font-bold text-primary">80%</span>
                   </div>
                   <div className="h-2.5 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-brand-gradient" style={{ width: "80%" }} />
+                    <div
+                      className="h-full rounded-full bg-brand-gradient"
+                      style={{ width: "80%" }}
+                    />
                   </div>
                 </div>
 
                 <div className="mt-5 grid grid-cols-3 gap-2">
                   {MODULES_PREVIEW.slice(0, 3).map((m, i) => (
-                    <div key={i} className="flex flex-col items-center gap-1.5 rounded-xl bg-white/70 p-3 text-center">
-                      <div className={`flex size-8 items-center justify-center rounded-lg bg-gradient-to-br ${m.color}`}>
+                    <div
+                      key={i}
+                      className="flex flex-col items-center gap-1.5 rounded-xl bg-white/70 p-3 text-center"
+                    >
+                      <div
+                        className={`flex size-8 items-center justify-center rounded-lg bg-linear-to-br ${m.color}`}
+                      >
                         <m.icon className="size-4 text-white" />
                       </div>
                       <span className="text-[10px] font-medium leading-tight text-muted-foreground">
@@ -159,7 +241,11 @@ export function LandingView() {
                 <div className="mt-4 flex items-center gap-2 rounded-xl bg-primary/5 p-3">
                   <Bot className="size-5 shrink-0 text-primary" />
                   <p className="text-xs text-muted-foreground">
-                    AI membantu Bu Ani membuat <span className="font-semibold text-foreground">5 caption Instagram</span> dalam 1 menit.
+                    AI membantu Bu Ani membuat{" "}
+                    <span className="font-semibold text-foreground">
+                      5 caption Instagram
+                    </span>{" "}
+                    dalam 1 menit.
                   </p>
                 </div>
               </div>
@@ -171,16 +257,23 @@ export function LandingView() {
                 </div>
                 <div>
                   <div className="text-xs font-bold">Omzet +35%</div>
-                  <div className="text-[10px] text-muted-foreground">setelah program</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    setelah program
+                  </div>
                 </div>
               </div>
-              <div className="absolute -bottom-4 -left-4 flex items-center gap-2 rounded-2xl border bg-white p-3 shadow-xl animate-float" style={{ animationDelay: "1.5s" }}>
+              <div
+                className="absolute -bottom-4 -left-4 flex items-center gap-2 rounded-2xl border bg-white p-3 shadow-xl animate-float"
+                style={{ animationDelay: "1.5s" }}
+              >
                 <div className="flex size-9 items-center justify-center rounded-xl bg-blue-100">
                   <Star className="size-5 fill-blue-500 text-blue-500" />
                 </div>
                 <div>
                   <div className="text-xs font-bold">320 followers</div>
-                  <div className="text-[10px] text-muted-foreground">Instagram baru</div>
+                  <div className="text-[10px] text-muted-foreground">
+                    Instagram baru
+                  </div>
                 </div>
               </div>
             </div>
@@ -217,12 +310,19 @@ export function LandingView() {
                 color: "bg-emerald-100 text-emerald-600",
               },
             ].map((c) => (
-              <Card key={c.title} className="group relative overflow-hidden border-border/60 transition-shadow hover:shadow-lg">
+              <Card
+                key={c.title}
+                className="group relative overflow-hidden border-border/60 transition-shadow hover:shadow-lg"
+              >
                 <CardContent className="p-6">
-                  <div className={`flex size-12 items-center justify-center rounded-2xl ${c.color} transition-transform group-hover:scale-110`}>
+                  <div
+                    className={`flex size-12 items-center justify-center rounded-2xl ${c.color} transition-transform group-hover:scale-110`}
+                  >
                     <c.icon className="size-6" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold">{c.title}</h3>
+                  <h3 className="mt-4 font-display text-lg font-bold">
+                    {c.title}
+                  </h3>
                   <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>
                 </CardContent>
               </Card>
@@ -240,15 +340,31 @@ export function LandingView() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Dampak Program"
-            title={<span className="text-white">Pencapaian yang Nyata, Bukan Sekadar Janji</span>}
-            description={<span className="text-white/80">Hasil program hingga saat ini dalam memberdayakan UMKM desa dengan AI.</span>}
+            title={
+              <span className="text-white">
+                Pencapaian yang Nyata, Bukan Sekadar Janji
+              </span>
+            }
+            description={
+              <span className="text-white/80">
+                Hasil program hingga saat ini dalam memberdayakan UMKM desa
+                dengan AI.
+              </span>
+            }
           />
           <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
             {IMPACT_STATS.map((s) => (
-              <div key={s.label} className="flex flex-col items-center gap-2 rounded-2xl bg-white/10 p-6 text-center backdrop-blur">
+              <div
+                key={s.label}
+                className="flex flex-col items-center gap-2 rounded-2xl bg-white/10 p-6 text-center backdrop-blur"
+              >
                 <div className="text-white/80">{s.icon}</div>
-                <div className="font-display text-4xl font-extrabold text-white sm:text-5xl">{s.value}</div>
-                <div className="text-sm font-medium text-white/80">{s.label}</div>
+                <div className="font-display text-4xl font-extrabold text-white sm:text-5xl">
+                  {s.value}
+                </div>
+                <div className="text-sm font-medium text-white/80">
+                  {s.label}
+                </div>
               </div>
             ))}
           </div>
@@ -265,15 +381,22 @@ export function LandingView() {
           />
           <div className="mt-12 grid gap-4 md:grid-cols-5">
             {FLOW_STEPS.map((step, i) => (
-              <div key={step.title} className="relative flex flex-col items-center text-center">
+              <div
+                key={step.title}
+                className="relative flex flex-col items-center text-center"
+              >
                 <div className="relative flex size-16 items-center justify-center rounded-2xl bg-brand-gradient shadow-lg shadow-primary/20">
                   <step.icon className="size-7 text-white" />
                   <span className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-foreground text-xs font-bold text-background">
                     {i + 1}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-sm font-bold">{step.title}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">{step.desc}</p>
+                <h3 className="mt-4 font-display text-sm font-bold">
+                  {step.title}
+                </h3>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {step.desc}
+                </p>
                 {i < FLOW_STEPS.length - 1 && (
                   <ArrowRight className="absolute -right-3 top-6 hidden size-5 text-primary/40 md:block" />
                 )}
@@ -293,21 +416,35 @@ export function LandingView() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {MODULES_PREVIEW.map((m, i) => (
-              <Card key={i} className="group cursor-pointer border-border/60 transition-all hover:-translate-y-1 hover:shadow-lg" >
-                <CardContent className="flex flex-col items-start gap-3 p-5" onClick={() => setView("learning")}>
-                  <div className={`flex size-11 items-center justify-center rounded-xl bg-gradient-to-br ${m.color} shadow-md transition-transform group-hover:scale-110`}>
+              <Card
+                key={i}
+                className="group cursor-pointer border-border/60 transition-all hover:-translate-y-1 hover:shadow-lg"
+              >
+                <CardContent
+                  className="flex flex-col items-start gap-3 p-5"
+                  onClick={() => setView("learning")}
+                >
+                  <div
+                    className={`flex size-11 items-center justify-center rounded-xl bg-linear-to-br ${m.color} shadow-md transition-transform group-hover:scale-110`}
+                  >
                     <m.icon className="size-5 text-white" />
                   </div>
                   <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Modul {i + 1}
                   </div>
-                  <h3 className="font-display text-sm font-bold leading-snug">{m.title}</h3>
+                  <h3 className="font-display text-sm font-bold leading-snug">
+                    {m.title}
+                  </h3>
                 </CardContent>
               </Card>
             ))}
           </div>
           <div className="mt-8 flex justify-center">
-            <Button onClick={() => setView("learning")} variant="outline" className="gap-2">
+            <Button
+              onClick={() => setView("learning")}
+              variant="outline"
+              className="gap-2"
+            >
               Lihat Semua Modul <ArrowRight className="size-4" />
             </Button>
           </div>
@@ -315,7 +452,7 @@ export function LandingView() {
       </section>
 
       {/* ─── IMPACT STORIES ─── */}
-      <section className="bg-background py-16 sm:py-20">
+      {/* <section className="bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Cerita Dampak"
@@ -333,7 +470,10 @@ export function LandingView() {
                   </Card>
                 ))
               : stories.map((s) => (
-                  <Card key={s.id} className="group overflow-hidden border-border/60 transition-shadow hover:shadow-xl">
+                  <Card
+                    key={s.id}
+                    className="group overflow-hidden border-border/60 transition-shadow hover:shadow-xl"
+                  >
                     <CardContent className="p-0">
                       <div className="bg-brand-gradient-soft p-5">
                         <Quote className="size-7 text-primary/40" />
@@ -341,22 +481,37 @@ export function LandingView() {
                           {s.headline}
                         </h3>
                         <div className="mt-2 flex items-center gap-2">
-                          <Badge variant="secondary" className="bg-white/70">{s.umkm.category}</Badge>
-                          <span className="text-xs font-medium text-muted-foreground">{s.umkm.name}</span>
+                          <Badge variant="secondary" className="bg-white/70">
+                            {s.umkm.category}
+                          </Badge>
+                          <span className="text-xs font-medium text-muted-foreground">
+                            {s.umkm.name}
+                          </span>
                         </div>
                       </div>
                       <div className="space-y-3 p-5">
                         <div>
-                          <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Sebelum</div>
-                          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{s.beforeStory}</p>
+                          <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                            Sebelum
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                            {s.beforeStory}
+                          </p>
                         </div>
                         <div>
-                          <div className="text-xs font-bold uppercase tracking-wider text-green-600">Sesudah</div>
-                          <p className="mt-1 line-clamp-2 text-sm text-foreground">{s.afterStory}</p>
+                          <div className="text-xs font-bold uppercase tracking-wider text-green-600">
+                            Sesudah
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-sm text-foreground">
+                            {s.afterStory}
+                          </p>
                         </div>
                         <div className="flex flex-wrap gap-1.5 pt-2">
                           {s.achievements.slice(0, 2).map((a, j) => (
-                            <span key={j} className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-medium text-green-700">
+                            <span
+                              key={j}
+                              className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-[10px] font-medium text-green-700"
+                            >
                               <CheckCircle2 className="size-3" /> {a}
                             </span>
                           ))}
@@ -367,12 +522,16 @@ export function LandingView() {
                 ))}
           </div>
           <div className="mt-8 flex justify-center">
-            <Button onClick={() => setView("showcase")} variant="outline" className="gap-2">
+            <Button
+              onClick={() => setView("showcase")}
+              variant="outline"
+              className="gap-2"
+            >
               Lihat Semua Cerita <ArrowRight className="size-4" />
             </Button>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ─── CTA ─── */}
       <section className="bg-background pb-20">
@@ -390,13 +549,23 @@ export function LandingView() {
                 Siap Membawa UMKM Anda Naik Kelas?
               </h2>
               <p className="max-w-xl text-white/80">
-                Mulai perjalanan digital Anda hari ini. Belajar AI, buat aset digital, dan kembangkan usaha bersama mentor.
+                Mulai perjalanan digital Anda hari ini. Belajar AI, buat aset
+                digital, dan kembangkan usaha bersama mentor.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Button size="lg" onClick={() => setView("login")} className="bg-white text-primary shadow-lg hover:bg-white/90">
+                {/* <Button
+                  size="lg"
+                  onClick={() => setView("login")}
+                  className="bg-white text-primary shadow-lg hover:bg-white/90"
+                >
                   Masuk Akun <ArrowRight className="size-4" />
-                </Button>
-                <Button size="lg" variant="outline" onClick={() => setView("learning")} className="border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20">
+                </Button> */}
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => setView("learning")}
+                  className="border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20"
+                >
                   <GraduationCap className="size-4" /> Mulai Belajar
                 </Button>
               </div>
